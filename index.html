@@ -1,0 +1,416 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>UniZone - University Events</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="bg-background text-foreground">
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
+      <div class="container mx-auto flex h-16 items-center justify-between px-4">
+        <div class="flex items-center gap-2 md:gap-4">
+          <button
+            class="flex items-center gap-2 font-bold text-xl text-primary"
+            onclick="showSection('homeSection')"
+          >
+            <div
+              class="size-8 rounded bg-primary text-primary-foreground flex items-center justify-center overflow-hidden"
+            >
+              <img
+                src="https://i.ibb.co/rR4Zv8Cz/unizone.png"
+                alt="Unizone"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            UniZone
+          </button>
+        </div>
+
+        <!-- LINKS (JS يضيف الأزرار حسب حالة المستخدم) -->
+        <div id="navLinks" class="flex items-center gap-3 text-sm font-medium"></div>
+      </div>
+    </nav>
+
+    <!-- =============== HOME =============== -->
+    <section id="homeSection" class="space-y-8 pb-10">
+      <!-- HERO -->
+      <section
+        class="relative bg-primary text-primary-foreground py-24 overflow-hidden"
+      >
+        <div
+          class="absolute inset-0 z-0 opacity-20 bg-cover bg-center bg-no-repeat"
+          style="background-image: url('https://i.ibb.co/rR4Zv8Cz/unizone.png');"
+        ></div>
+
+        <div
+          class="absolute inset-0 z-0 bg-gradient-to-b from-primary/80 to-primary/90"
+        ></div>
+
+        <div
+          class="container relative z-10 space-y-6 text-center mx-auto px-4"
+        >
+          <h1
+            class="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl drop-shadow-md"
+          >
+            Discover University Events
+          </h1>
+          <p
+            class="mx-auto max-w-[700px] text-primary-foreground/90 md:text-xl font-medium drop-shadow-sm"
+          >
+            Your central hub for academic, sports, and cultural activities
+            across top universities.
+          </p>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <section class="container -mt-8 relative z-20 mx-auto px-4">
+        <div class="shadow-lg rounded-xl bg-card">
+          <div class="p-6">
+            <div class="grid gap-4 md:grid-cols-3 items-end">
+              <div class="space-y-2">
+                <label class="text-sm font-medium flex items-center gap-2">
+                  🎓 <span>Select University</span>
+                </label>
+                <select
+                  id="universityFilter"
+                  class="w-full rounded-md border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="ALL">All Universities</option>
+                  <option value="Imam University">Imam University</option>
+                  <option value="King Saud University">King Saud University</option>
+                  <option
+                    value="Princess Nourah bint Abdulrahman University"
+                  >
+                    Princess Nourah bint Abdulrahman University
+                  </option>
+                </select>
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-sm font-medium flex items-center gap-2">
+                  🧩 <span>Event Type</span>
+                </label>
+                <select
+                  id="typeFilter"
+                  class="w-full rounded-md border bg-background px-3 py-2 text-sm"
+                >
+                  <option value="ALL">All Types</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Culture">Culture</option>
+                  <option value="Academic">Academic</option>
+                </select>
+              </div>
+
+              <div class="flex gap-2 justify-end md:justify-start">
+                <button id="applyFilters" class="filter-btn">
+                  Apply
+                </button>
+
+                <button id="resetFilters" class="filter-btn">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVENTS -->
+      <section class="container mx-auto px-4 space-y-6">
+        <div class="flex items-center gap-2">
+          <span class="text-xl text-primary">📅</span>
+          <h2 class="text-2xl font-bold text-primary">Upcoming Events</h2>
+        </div>
+
+        <div
+          id="no-events"
+          class="hidden text-center py-20 border rounded-lg bg-muted/20"
+        >
+          <p class="text-muted-foreground">
+            No events found matching your criteria.
+          </p>
+        </div>
+
+        <div
+          id="events-grid"
+          class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        ></div>
+      </section>
+    </section>
+
+    <!-- =============== ABOUT US =============== -->
+    <section
+      id="aboutSection"
+      class="hidden min-h-screen flex items-center justify-center px-4 py-10"
+    >
+      <div class="container mx-auto max-w-3xl bg-card rounded-xl shadow p-8">
+        <h1 class="text-3xl md:text-4xl font-bold text-primary mb-4">
+          About UniZone
+        </h1>
+        <p class="text-sm md:text-base text-muted-foreground leading-relaxed">
+          UniZone is a unified platform that helps university students discover
+          academic, cultural, and sports events across multiple universities in
+          one place. You can explore events, filter by university and type, and
+          stay updated with campus activities. Our goal is to make it easier for
+          students to connect with opportunities and events that match their
+          interests and support their academic and social journey.
+        </p>
+      </div>
+    </section>
+
+    <!-- =============== CONTACT US =============== -->
+    <section
+      id="contactSection"
+      class="hidden min-h-screen flex items-center justify-center px-4 py-10"
+    >
+      <div
+        class="container mx-auto max-w-xl bg-card rounded-xl shadow p-8 space-y-4"
+      >
+        <h1 class="text-3xl md:text-4xl font-bold text-primary mb-2">
+          Contact Us
+        </h1>
+
+        <div class="space-y-3">
+          <input
+            type="text"
+            placeholder="Name"
+            class="w-full rounded-md border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            class="w-full rounded-md border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <textarea
+            rows="4"
+            placeholder="Message"
+            class="w-full rounded-md border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+          ></textarea>
+
+          <button
+            class="w-full rounded-md bg-primary text-primary-foreground px-3 py-2 text-sm font-medium hover:bg-primary/90"
+          >
+            Send
+          </button>
+        </div>
+
+        <!-- INFO + REAL MAP -->
+        <div
+          class="pt-4 border-t border-border text-xs text-muted-foreground space-y-2"
+        >
+          <p class="font-semibold text-foreground">
+            Princess Nourah bint Abdulrahman University
+          </p>
+
+          <p>
+            Twitter:
+            <a
+              href="https://x.com/_PNU_KSA"
+              target="_blank"
+              class="text-primary underline"
+            >
+              @_PNU_KSA
+            </a>
+          </p>
+
+          <p>
+            Website:
+            <a
+              href="https://pnu.edu.sa"
+              target="_blank"
+              class="text-primary underline"
+            >
+              pnu.edu.sa
+            </a>
+          </p>
+
+          <p class="font-semibold text-primary pt-1">
+            Location:
+          </p>
+
+          <!-- REAL MAP -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621.935779529675!2d46.72195027462295!3d24.84696984760133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2ee27b6e33aeab%3A0x722fcf04e3d6b7a9!2sPrincess%20Nourah%20Bint%20Abdulrahman%20University!5e0!3m2!1sen!2ssa!4v1700000000000!5m2!1sen!2ssa"
+            width="100%"
+            height="250"
+            style="border:0; border-radius: 10px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== REGISTER =============== -->
+    <section
+      id="registerSection"
+      class="hidden min-h-screen flex items-center justify-center px-4 py-10"
+    >
+      <div
+        class="container mx-auto max-w-3xl bg-card rounded-xl shadow p-8 space-y-6"
+      >
+        <h1 class="text-3xl md:text-4xl font-bold text-primary">
+          Register
+        </h1>
+
+        <!-- Tabs -->
+        <div class="flex gap-3 text-sm font-medium">
+          <button id="signInTab" class="reg-tab tab-active">Sign In</button>
+          <button id="signUpTab" class="reg-tab tab-inactive">Sign Up</button>
+        </div>
+
+        <!-- SIGN IN -->
+        <div id="signInForm" class="space-y-3">
+          <input
+            id="signInEmail"
+            type="email"
+            placeholder="Email"
+            class="reg-input"
+          />
+          <input
+            id="signInPassword"
+            type="password"
+            placeholder="Password"
+            class="reg-input"
+          />
+          <button id="signInSubmit" class="reg-btn">Sign In</button>
+        </div>
+
+        <!-- SIGN UP -->
+        <div id="signUpForm" class="space-y-3 hidden">
+          <input
+            id="signUpName"
+            type="text"
+            placeholder="Full Name"
+            class="reg-input"
+          />
+          <input
+            id="signUpEmail"
+            type="email"
+            placeholder="Email"
+            class="reg-input"
+          />
+          <input
+            id="signUpPassword"
+            type="password"
+            placeholder="Password"
+            class="reg-input"
+          />
+          <input
+            id="signUpUniId"
+            type="text"
+            placeholder="University ID"
+            class="reg-input"
+          />
+          <select id="signUpRole" class="reg-input">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button id="signUpSubmit" class="reg-btn">Sign Up</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== MY BOOKINGS =============== -->
+    <section
+      id="bookingsSection"
+      class="hidden min-h-screen flex items-start justify-center px-4 py-10"
+    >
+      <div class="container mx-auto max-w-4xl space-y-4">
+        <h1 class="text-3xl md:text-4xl font-bold text-primary">
+          My Bookings
+        </h1>
+        <p id="noBookings" class="hidden text-muted-foreground text-sm"></p>
+        <div
+          id="bookingsList"
+          class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        ></div>
+      </div>
+    </section>
+
+    <!-- =============== ADD EVENT (ADMIN ONLY) =============== -->
+    <section
+      id="addEventSection"
+      class="hidden min-h-screen flex items-center justify-center px-4 py-10"
+    >
+      <div
+        class="container mx-auto max-w-3xl bg-card rounded-xl shadow p-8 space-y-4"
+      >
+        <h1 class="text-3xl md:text-4xl font-bold text-primary">
+          Add Event
+        </h1>
+        <p class="text-sm text-muted-foreground">
+          Only admins can add events.
+        </p>
+        <p id="addEventError" class="text-xs text-red-500 hidden">
+          You must be logged in as an admin to add events.
+        </p>
+
+        <div class="space-y-3">
+          <input
+            id="addTitle"
+            class="reg-input"
+            placeholder="Event Title"
+          />
+          <select id="addUniversity" class="reg-input">
+            <option value="Imam University">Imam University</option>
+            <option value="King Saud University">King Saud University</option>
+            <option value="Princess Nourah bint Abdulrahman University">
+              Princess Nourah bint Abdulrahman University
+            </option>
+          </select>
+          <select id="addType" class="reg-input">
+            <option value="Academic">Academic</option>
+            <option value="Sports">Sports</option>
+            <option value="Culture">Culture</option>
+            <option value="Other">Other</option>
+          </select>
+          <input id="addDate" type="date" class="reg-input" />
+          <input id="addTime" type="time" class="reg-input" />
+          <input
+            id="addLocation"
+            class="reg-input"
+            placeholder="Location"
+          />
+          <input
+            id="addSeats"
+            type="number"
+            class="reg-input"
+            placeholder="Seats"
+          />
+          <textarea
+            id="addDescription"
+            rows="3"
+            class="reg-input resize-none"
+            placeholder="Description"
+          ></textarea>
+
+          <button id="addEventSubmit" class="reg-btn">Save Event</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============== EVENT DETAILS PAGE =============== -->
+    <section
+      id="eventDetailsSection"
+      class="hidden min-h-screen flex items-center justify-center px-4 py-10"
+    >
+      <div
+        class="container mx-auto max-w-3xl bg-card rounded-xl shadow p-8 space-y-4"
+      >
+        <button class="back-btn" onclick="backFromDetails()">← Back</button>
+        <div id="eventDetailsPageContent"></div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
